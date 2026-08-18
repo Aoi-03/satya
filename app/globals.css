@@ -1,0 +1,970 @@
+@import "tailwindcss";
+
+/* ── Google Fonts via CSS variables ──────────────────────────────── */
+/* --font-kaisei  → decorative headings, section titles, card names  */
+/* --font-inter   → all UI text, body, buttons, labels, nav          */
+
+@theme {
+  /* ── Gold MMORPG palette ── */
+  --color-ayakashi-gold: #c8a84b;
+  --color-ayakashi-crimson: #c8a84b;
+  --color-ayakashi-violet: #c8a84b;
+  --color-ayakashi-rose: #e6c96a;
+  --color-ayakashi-navy: #0a0a0a;
+}
+
+/* ── Base font assignment ─────────────────────────────────────────── */
+body {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Utility classes for font switching */
+.font-display {
+  font-family: var(--font-kaisei), serif;
+}
+
+.font-ui {
+  font-family: var(--font-inter), sans-serif;
+}
+
+/* ── Page background — pure black ────────────────────────────────── */
+.bg-dark-texture {
+  background-color: #0a0a0a;
+  background-image: url("/backgrounds/dark-bg.webp");
+  background-size: cover;
+  background-position: center;
+}
+
+.bg-theme-texture {
+  background-color: #0a0a0a;
+  background-image: url("/backgrounds/dark-bg.webp");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* ── Overlay tints ───────────────────────────────────────────────── */
+.overlay-theme {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.overlay-theme-heavy {
+  background-color: rgba(0, 0, 0, 0.82);
+}
+
+/* ── Text ────────────────────────────────────────────────────────── */
+.theme-heading {
+  font-family: var(--font-kaisei), serif;
+  color: #f0e6c8;
+}
+
+.theme-body {
+  font-family: var(--font-inter), sans-serif;
+  color: #a89880;
+}
+
+.theme-stat-heading {
+  font-family: var(--font-kaisei), serif;
+  color: #f0e6c8;
+}
+
+/* ── Brush-stroke section header ─────────────────────────────────── */
+/*
+ * Usage:
+ *   <div class="section-header">
+ *     <span class="section-header-text">SHOP</span>
+ *   </div>
+ *
+ * The gold brush stroke PNG sits behind the text via background-image.
+ * The image is already colored/textured gold so we use contain.
+ */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  height: 72px;
+  background-image: url("/backgrounds/brush-stroke.png");
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  margin: 0 auto;
+}
+
+.section-header-text {
+  position: relative;
+  z-index: 1;
+  /* lift text up into the brush body — away from the bottom tail */
+  padding-bottom: 10px;
+  color: #1a1000;
+  font-family: var(--font-kaisei), serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.2);
+}
+
+/* ── Brush-stroke button ─────────────────────────────────────────── */
+.brush-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-width: 200px;
+  height: 60px;
+  /* shift content up so text lands on the visible brush body,
+     not the bottom tail of the stroke */
+  padding-bottom: 10px;
+  background-image: url("/backgrounds/brush-stroke.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-kaisei), serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #1a1000;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.2);
+  transition:
+    filter 0.15s,
+    transform 0.15s;
+}
+
+.brush-btn:hover {
+  filter: brightness(1.12);
+  transform: scale(1.03);
+}
+
+/* ── Coin medallion stat card ────────────────────────────────────── */
+/*
+ * Usage:
+ *   <div class="coin-medallion">
+ *     <span class="coin-medallion-value">1,654</span>
+ *     <span class="coin-medallion-label">RYO</span>
+ *   </div>
+ */
+.coin-medallion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    #2a2000 0%,
+    #0d0d00 60%,
+    #000 100%
+  );
+  border: 2px solid #c8a84b;
+  box-shadow:
+    0 0 0 4px rgba(200, 168, 75, 0.12),
+    0 0 0 8px rgba(200, 168, 75, 0.05),
+    0 8px 32px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(200, 168, 75, 0.25);
+  position: relative;
+}
+
+.coin-medallion::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 168, 75, 0.3);
+  pointer-events: none;
+}
+
+.coin-medallion-value {
+  color: #e6c96a;
+  font-family: var(--font-kaisei), serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-shadow: 0 0 12px rgba(200, 168, 75, 0.6);
+}
+
+.coin-medallion-label {
+  color: rgba(200, 168, 75, 0.7);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* ── Dark card (replaces form-card) ─────────────────────────────── */
+.form-card {
+  background-color: rgba(10, 8, 0, 0.75);
+  border-color: rgba(200, 168, 75, 0.25);
+  box-shadow:
+    0 4px 32px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(200, 168, 75, 0.08);
+}
+
+/* ── Footer / stats bar ──────────────────────────────────────────── */
+.footer-bar {
+  background-color: rgba(0, 0, 0, 0.8);
+  border-color: rgba(200, 168, 75, 0.12);
+}
+
+/* ── Form inputs ─────────────────────────────────────────────────── */
+.form-input {
+  background-color: rgba(255, 255, 255, 0.03);
+  border-color: rgba(200, 168, 75, 0.25);
+  color: #f0e6c8;
+}
+
+.form-select {
+  background-color: #0d0d00;
+  border-color: rgba(200, 168, 75, 0.25);
+  color: #f0e6c8;
+}
+
+/* ── PhoneInput ──────────────────────────────────────────────────── */
+.phone-field-wrapper {
+  --PhoneInput-color--focus: #c8a84b;
+  --PhoneInputCountrySelectArrow-color: rgba(200, 168, 75, 0.7);
+  --PhoneInputCountryFlag-height: 1.1em;
+  --PhoneInputCountryFlag-borderColor: rgba(200, 168, 75, 0.25);
+  --PhoneInputCountryFlag-borderColor--focus: #c8a84b;
+}
+
+.phone-field-wrapper .PhoneInput {
+  display: flex;
+  align-items: stretch;
+  height: 3rem;
+  border: 1px solid rgba(200, 168, 75, 0.25);
+  background-color: rgba(255, 255, 255, 0.03);
+  transition: border-color 0.15s;
+}
+
+.phone-field-wrapper .PhoneInput:focus-within {
+  border-color: #c8a84b;
+}
+
+.phone-field-wrapper .PhoneInputCountry {
+  display: flex;
+  align-items: center;
+  padding: 0 0.75rem;
+  border-right: 1px solid rgba(200, 168, 75, 0.15);
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.phone-field-wrapper .PhoneInputInput {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0 1rem;
+  color: #f0e6c8;
+  font-size: 1rem;
+}
+
+.phone-field-wrapper .PhoneInputInput::placeholder {
+  color: #5a4e30;
+}
+
+/* ── Password strength meter ─────────────────────────────────────── */
+.strength-bar-track {
+  height: 3px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.strength-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition:
+    width 0.3s ease,
+    background-color 0.3s ease;
+}
+
+/* ── Join WhatsApp button ────────────────────────────────────────── */
+.join-btn {
+  background-color: transparent;
+  border-color: rgba(200, 168, 75, 0.5);
+  color: #f0e6c8;
+}
+
+/* ── ToS dialog backdrop ─────────────────────────────────────────── */
+dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(4px);
+}
+
+/* ── Logo filter — white/bright ──────────────────────────────────── */
+.logo-filter {
+  filter: brightness(0) invert(1) drop-shadow(0 0 8px rgba(200, 168, 75, 0.4));
+}
+
+/* ── TopBar — solid black ────────────────────────────────────────── */
+.topbar {
+  background-color: rgba(0, 0, 0, 0.95);
+  border-bottom: 1px solid rgba(200, 168, 75, 0.15);
+  backdrop-filter: blur(8px);
+}
+
+/* ── TopBar nav links ────────────────────────────────────────────── */
+.topbar-nav-link {
+  color: rgba(200, 168, 75, 0.45);
+  letter-spacing: 0.14em;
+  transition: color 0.15s;
+}
+
+.topbar-nav-link:hover {
+  color: rgba(200, 168, 75, 0.9);
+}
+
+.topbar-nav-link-active {
+  color: #c8a84b !important;
+  text-shadow: 0 0 10px rgba(200, 168, 75, 0.5);
+}
+
+/* ── Coin pills ──────────────────────────────────────────────────── */
+.topbar-coin {
+  background-color: rgba(200, 168, 75, 0.07);
+  border: 1px solid rgba(200, 168, 75, 0.18);
+}
+
+.topbar-coin-amount {
+  color: #c8a84b;
+}
+
+.topbar-coin-ryo {
+  color: #d0ccc0;
+}
+
+/* Divider */
+.topbar-divider {
+  background-color: rgba(200, 168, 75, 0.2);
+}
+
+/* Icon buttons */
+.topbar-icon-btn {
+  color: rgba(200, 168, 75, 0.5);
+}
+
+.topbar-icon-btn:hover {
+  color: #c8a84b;
+  background-color: rgba(200, 168, 75, 0.1);
+}
+
+/* Profile dropdown */
+.topbar-dropdown {
+  background-color: #0d0c00;
+  border-color: rgba(200, 168, 75, 0.2);
+}
+
+.topbar-dropdown-header {
+  border-color: rgba(200, 168, 75, 0.12);
+}
+
+.topbar-dropdown-sub {
+  color: rgba(200, 168, 75, 0.4);
+}
+
+.topbar-dropdown-item {
+  color: rgba(240, 230, 200, 0.75);
+}
+
+.topbar-dropdown-item:hover {
+  background-color: rgba(200, 168, 75, 0.08);
+  color: #c8a84b;
+}
+
+/* ── Theme toggle ────────────────────────────────────────────────── */
+.theme-toggle {
+  border-color: rgba(200, 168, 75, 0.25);
+  background-color: rgba(0, 0, 0, 0.6);
+  color: #c8a84b;
+}
+
+.theme-toggle:hover {
+  border-color: #c8a84b;
+  background-color: rgba(200, 168, 75, 0.1);
+}
+
+/* ── GithubCredits footer ────────────────────────────────────────── */
+.github-credits-root {
+  color: rgba(200, 168, 75, 0.35);
+  border-color: rgba(200, 168, 75, 0.1);
+}
+
+.github-credits-handle {
+  color: rgba(200, 168, 75, 0.6);
+}
+
+.github-credits-dot {
+  color: rgba(200, 168, 75, 0.25);
+}
+
+/* ── Welcome bonus card ──────────────────────────────────────────── */
+.welcome-bonus-card {
+  animation: welcome-bonus-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.welcome-bonus-shimmer {
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgba(200, 168, 75, 0.15) 45%,
+    rgba(230, 201, 106, 0.3) 50%,
+    rgba(200, 168, 75, 0.15) 55%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  animation: welcome-bonus-shimmer-sweep 1.8s ease-out 0.3s both;
+}
+
+@keyframes welcome-bonus-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes welcome-bonus-shimmer-sweep {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+
+/* ── Horizontal gold divider rule ────────────────────────────────── */
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(200, 168, 75, 0.5),
+    transparent
+  );
+  border: none;
+}
+
+/* ── Shop toast ──────────────────────────────────────────────────── */
+@keyframes shop-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* ── Shop — card grid entrance + rarity glow ────────────────────── */
+@keyframes shop-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes shop-shimmer-sweep {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes shop-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* ── Hide scrollbar on horizontally-scrollable tab bars ─────────── */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Shop — coin-spark burst on purchase confirm ─────────────────── */
+@keyframes shop-coin-burst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--burst-x), var(--burst-y)) scale(0.3);
+  }
+}
+.coin-spark {
+  animation: shop-coin-burst 0.5s ease-out forwards;
+}
+
+/* ── Craft — recipe card ──────────────────────────────────────────── */
+.craft-card {
+  background:
+    linear-gradient(160deg, rgba(200, 168, 75, 0.05), transparent 40%),
+    rgba(10, 8, 0, 0.75);
+  border: 1px solid rgba(200, 168, 75, 0.18);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(200, 168, 75, 0.06);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.craft-card:hover:not(.craft-card-locked) {
+  transform: translateY(-3px);
+  border-color: rgba(200, 168, 75, 0.45);
+  box-shadow:
+    0 10px 32px rgba(0, 0, 0, 0.7),
+    0 0 24px rgba(200, 168, 75, 0.12),
+    inset 0 1px 0 rgba(200, 168, 75, 0.1);
+}
+
+.craft-card-locked {
+  opacity: 0.42;
+  filter: grayscale(0.5);
+}
+
+/* ── Item card — tap-to-expand lift ──────────────────────────────── */
+/*
+ * Distinct from .card-tile's pointer-tracked 3D tilt (catalog art
+ * tiles). These cards hold real text/UI inside them — a full tilt
+ * would skew and distort that content, so this is a flatter "picked
+ * up off the table" lift: scale + translateY + deepened shadow,
+ * triggered by a tap-toggled `.is-expanded` class rather than :hover
+ * so it works the same on touch and mouse. The description/flavor
+ * text block expands alongside it via grid-template-rows (animatable,
+ * unlike height: auto).
+ */
+.item-card-lift {
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+  cursor: pointer;
+}
+
+.item-card-lift.is-expanded {
+  transform: translateY(-4px) scale(1.02);
+  border-color: rgba(200, 168, 75, 0.5);
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.7),
+    0 0 28px rgba(200, 168, 75, 0.14),
+    inset 0 1px 0 rgba(200, 168, 75, 0.12);
+}
+
+.item-card-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.item-card-lift.is-expanded .item-card-reveal {
+  grid-template-rows: 1fr;
+}
+
+.item-card-reveal > div {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* rarity ring around item art thumbnails */
+.rarity-ring-common {
+  box-shadow: 0 0 0 1px rgba(160, 160, 160, 0.35);
+}
+.rarity-ring-uncommon {
+  box-shadow:
+    0 0 0 1px rgba(120, 200, 140, 0.45),
+    0 0 10px rgba(120, 200, 140, 0.15);
+}
+.rarity-ring-rare {
+  box-shadow:
+    0 0 0 1px rgba(110, 160, 230, 0.5),
+    0 0 12px rgba(110, 160, 230, 0.2);
+}
+.rarity-ring-epic {
+  box-shadow:
+    0 0 0 1px rgba(190, 120, 230, 0.55),
+    0 0 14px rgba(190, 120, 230, 0.25);
+}
+.rarity-ring-legendary {
+  box-shadow:
+    0 0 0 1px rgba(230, 180, 80, 0.65),
+    0 0 18px rgba(230, 180, 80, 0.35);
+}
+
+/* material chip — insufficient qty pulse */
+@keyframes chip-short-pulse {
+  0%,
+  100% {
+    border-color: rgba(220, 80, 80, 0.35);
+  }
+  50% {
+    border-color: rgba(220, 80, 80, 0.7);
+  }
+}
+.chip-short {
+  animation: chip-short-pulse 1.8s ease-in-out infinite;
+}
+
+/* ── Craft modal — rolling / reveal ──────────────────────────────── */
+@keyframes craft-modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+.craft-modal-pop {
+  animation: craft-modal-in 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes rune-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.rune-spin {
+  animation: rune-spin 1.1s linear infinite;
+}
+
+@keyframes rune-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+.rune-spin-reverse {
+  animation: rune-spin-reverse 1.6s linear infinite;
+}
+
+@keyframes reveal-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.reveal-pop {
+  animation: reveal-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes reveal-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+.reveal-glow-pulse {
+  animation: reveal-glow-pulse 2s ease-in-out infinite;
+}
+
+@keyframes shake-fail {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+.shake-fail {
+  animation: shake-fail 0.45s ease both;
+}
+
+@keyframes ember-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.6);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-60px) scale(1.1);
+  }
+}
+.ember-particle {
+  animation: ember-rise 1.6s ease-out infinite;
+}
+
+/* count-up ticker for kitsu payout */
+@keyframes number-tick {
+  from {
+    opacity: 0.3;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.number-tick {
+  animation: number-tick 0.15s ease both;
+}
+
+/* ── Card catalog — 3D lift/tilt ─────────────────────────────────── */
+/*
+ * The tile itself just needs perspective + a resting shadow. The tilt
+ * angle (rotateX/rotateY) is set inline by CardTile.tsx from real
+ * pointer position — CSS alone can't know where on the card the
+ * pointer is, only JS can. This class supplies the "spring back to
+ * flat" transition for when the pointer leaves or on touch release,
+ * and the elevated resting/active shadow so the art actually reads
+ * as lifted off the page rather than just rotated in place.
+ */
+.card-tile-wrap {
+  perspective: 900px;
+}
+
+.card-tile {
+  transform-style: preserve-3d;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(200, 168, 75, 0.12);
+  will-change: transform;
+}
+
+.card-tile.is-active {
+  transition:
+    transform 0.05s linear,
+    box-shadow 0.2s ease;
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.65),
+    0 8px 20px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(200, 168, 75, 0.35),
+    0 0 30px rgba(200, 168, 75, 0.1);
+}
+
+/* Specular sheen that tracks the same pointer offset the tilt uses —
+   sits on its own layer above the art so it reads as light hitting a
+   glossy card surface, not a filter over the image. Opacity is driven
+   inline alongside the tilt transform. */
+.card-tile-sheen {
+  background: radial-gradient(
+    circle at var(--sheen-x, 50%) var(--sheen-y, 50%),
+    rgba(255, 255, 255, 0.35),
+    transparent 55%
+  );
+  mix-blend-mode: overlay;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.card-tile.is-active .card-tile-sheen {
+  opacity: 1;
+}
+
+/* ── Trade page — row entrance, swap-arrow pulse, offer reveal ────── */
+@keyframes trade-row-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.trade-row-in {
+  animation: trade-row-in 0.3s ease-out backwards;
+}
+
+/* Gentle back-and-forth on the swap glyph in each trade row — reads as
+   "things are moving between two people" without being distracting at
+   rest. Paused on the badge stack so it doesn't fight for attention
+   with the status color. */
+@keyframes trade-swap-drift {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(2px);
+  }
+}
+.trade-swap-icon {
+  animation: trade-swap-drift 2.2s ease-in-out infinite;
+}
+
+/* Pending/countered status badges get a slow breathing glow — signals
+   "needs attention" at a glance across a long trade list, distinct
+   from the flat, static treatment on resolved (accepted/declined/
+   expired) trades. */
+@keyframes trade-status-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+  }
+  50% {
+    box-shadow: 0 0 10px 1px rgba(245, 158, 11, 0.25);
+  }
+}
+.trade-status-pending {
+  animation: trade-status-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes trade-offer-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.trade-offer-in {
+  animation: trade-offer-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── Leaderboard — podium glow, row entrance, value tick ──────────── */
+@keyframes leader-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.leader-row-in {
+  animation: leader-row-in 0.3s ease-out backwards;
+}
+
+/* Ambient glow behind rank 1-3 medals — same "this row matters more"
+   signal as .rarity-ring-legendary elsewhere, tuned per rank color via
+   an inline custom property rather than three near-duplicate classes. */
+@keyframes leader-podium-glow {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.12);
+  }
+}
+.leader-podium-glow {
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    var(--podium-color, rgba(200, 168, 75, 0.4)),
+    transparent 70%
+  );
+  animation: leader-podium-glow 2.6s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes leader-tab-underline-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.leader-tab-underline {
+  animation: leader-tab-underline-in 0.25s ease-out both;
+  transform-origin: center;
+}
+
+/* ── Player search — result entrance, avatar hover ring ───────────── */
+@keyframes search-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.search-row-in {
+  animation: search-row-in 0.22s ease-out backwards;
+}
+
+@keyframes search-pulse-ring {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(200, 168, 75, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(200, 168, 75, 0.18);
+  }
+}
+.search-loading-ring {
+  animation: search-pulse-ring 1.6s ease-in-out infinite;
+}

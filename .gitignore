@@ -1,0 +1,151 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+yarn-debug.log*
+lerna-debug.log*
+
+# Diagnostic reports
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage
+lib-cov
+coverage
+*.lcov
+.nyc_output
+
+# Grunt
+.grunt
+
+# Bower
+bower_components
+
+# node-waf
+.lock-wscript
+
+# Compiled binary addons
+build/Release
+
+# Dependencies
+/node_modules
+node_modules/
+/.pnp
+.pnp.*
+jspm_packages/
+.pnpm-debug.log*
+
+# Snowpack
+web_modules/
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# npm
+.npm
+*.tgz
+
+# eslint / stylelint cache
+.eslintcache
+.stylelintcache
+
+# REPL history
+.node_repl_history
+
+# Yarn
+.yarn-integrity
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+.pnpm-store
+
+# dotenv
+.env
+.env.*
+!.env.example
+
+# parcel
+.cache
+.parcel-cache
+
+# Next.js
+/.next/
+/out/
+.next
+out
+
+# Nuxt.js
+.nuxt
+dist
+.output
+
+# Gatsby
+# .cache/
+# public
+
+# vuepress
+.vuepress/dist
+.temp
+
+# Sveltekit
+.svelte-kit/
+
+# vitepress
+**/.vitepress/dist
+**/.vitepress/cache
+
+# Docusaurus
+.docusaurus
+
+# Serverless
+.serverless/
+
+# FuseBox
+.fusebox/
+
+# DynamoDB Local
+.dynamodb/
+
+# Firebase
+.firebase/
+
+# TernJS
+.tern-port
+
+# VSCode extensions testing
+.vscode-test
+
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+.vite/
+
+# Testing
+/coverage
+
+# Production
+/build
+
+# Misc
+.DS_Store
+*.pem
+
+# Vercel
+.vercel
+.env*
+
+# Custom ignored folders
+/ayakashi-core/
