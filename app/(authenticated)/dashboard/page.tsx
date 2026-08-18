@@ -882,7 +882,7 @@ export default function Dashboard() {
     map.on("click", "alert-fill", (e: { features?: { properties: unknown }[]; stopPropagation?: () => void }) => {
       e.stopPropagation?.();
       if (!e.features?.length) return;
-      const props = e.features[0].properties as { region_id: number };
+      const props = e.features[0].properties as { region_id: string };
       const originalAlert = alerts.find(a => a.region_id === props.region_id);
       setEvidenceAlert((originalAlert || e.features[0].properties) as Alert);
     });
