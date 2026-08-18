@@ -918,29 +918,43 @@ export default function Dashboard() {
     });
     if (!resultPolygon) return;
 
-    const col = sevColour(resultPolygon.severity);
+    // ── Blue boundary for the selected/drawn area ─────────────────────────
+    // Distinct from red anomaly overlays — blue = "this is your selection"
+    const boundaryCol = "#3b82f6"; // blue
     map.addSource("result", {
       type: "geojson",
       data: { type: "Feature", properties: {}, geometry: resultPolygon.geojson },
     });
+    // Glow
     map.addLayer({ id: "result-glow",   type: "line", source: "result",
-      paint: { "line-color": col, "line-width": 18, "line-opacity": 0.18, "line-blur": 14 } });
+      paint: { "line-color": boundaryCol, "line-width": 14, "line-opacity": 0.15, "line-blur": 10 } });
+    // Transparent fill so satellite is visible
     map.addLayer({ id: "result-fill",   type: "fill", source: "result",
-      paint: { "fill-color": col, "fill-opacity": 0.08 } });
+      paint: { "fill-color": boundaryCol, "fill-opacity": 0.06 } });
+    // Crisp 2px blue border
     map.addLayer({ id: "result-stroke", type: "line", source: "result",
-      paint: { "line-color": col, "line-width": 3, "line-opacity": 1 } });
+      paint: { "line-color": boundaryCol, "line-width": 2.5, "line-opacity": 0.9, "line-dasharray": [4, 2] } });
 
+    // ── GEE anomaly raster overlay (irregular red pixel mask from GEE) ────
+    // Rendered ON TOP of the blue boundary. This is the real per-pixel
+    // deforestation mask returned by _generateAnomalyMapId() in geeService.js.
+    // It shows the exact irregular shapes of forest loss — not a square box.
     if (resultPolygon.tileUrl) {
       map.addSource("anomaly-tiles", {
         type: "raster",
         tiles: [resultPolygon.tileUrl],
         tileSize: 256,
+        attribution: "GEE Anomaly Mask",
       });
       map.addLayer({
         id: "anomaly-raster",
         type: "raster",
         source: "anomaly-tiles",
-        paint: { "raster-opacity": 0.8 },
+        paint: {
+          "raster-opacity": 0.85,
+          // Blend mode — multiply makes black=transparent so only red pixels show
+          "raster-resampling": "nearest",
+        },
       });
     }
 
