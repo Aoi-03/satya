@@ -111,7 +111,7 @@ export default function Login() {
 
           <Image
             src="/brand/logo.png?v=transparent-1"
-            alt="Ayakashi"
+            alt="Satya"
             width={80}
             height={80}
             className="logo-filter h-auto w-20"
@@ -127,8 +127,8 @@ export default function Login() {
           </div>
 
           <p className="max-w-sm text-sm leading-7 text-[#a89880]">
-            Sign in to access your card collection, live auctions, guild events,
-            and WhatsApp-linked rewards.
+            Sign in to access the satellite analytics dashboard, monitor live
+            deforestation alerts, and collaborate with your team.
           </p>
 
           {/* Live player count — quiet social proof, only shown once loaded */}
@@ -139,13 +139,13 @@ export default function Login() {
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#c8a84b]" />
               </span>
               <span>
-                {playerCount.toLocaleString("en-US")} players in the network
+                {playerCount.toLocaleString("en-US")} analysts in the network
               </span>
             </div>
           )}
 
           <p className="text-xs text-[rgba(200,168,75,0.35)] uppercase tracking-[0.15em]">
-            ✦ &nbsp; Ayakashi &nbsp; ✦
+            ✦ &nbsp; Satya &nbsp; ✦
           </p>
         </div>
 

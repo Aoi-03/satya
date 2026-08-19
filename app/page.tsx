@@ -14,29 +14,35 @@ import type { MeResponse, HomeStatsResponse } from "../lib/api";
 const FEATURES = [
   {
     icon: (
-      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+      <>
+        <path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0" />
+        <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
+        <circle cx="12" cy="12" r="3" />
+      </>
     ),
-    title: "Card Collection",
-    body: "Claim, collect, and showcase hundreds of unique cards earned through the bot.",
-    href: null,
-  },
-  {
-    icon: <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />,
-    title: "Live Auctions",
-    body: "Bid on rare cards in real-time auctions with players across the world.",
-    href: null,
-    comingSoon: true,
+    title: "Live Alerts",
+    body: "Real-time deforestation and anomaly alerts powered by Sentinel-2 satellite data.",
+    href: "/dashboard",
   },
   {
     icon: (
       <>
-        <circle cx="9" cy="21" r="1" />
-        <circle cx="20" cy="21" r="1" />
-        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <path d="M3 9h18M9 21V9" />
       </>
     ),
-    title: "Marketplace",
-    body: "Trade cards and currency with other players in the open marketplace.",
+    title: "GIS Dashboard",
+    body: "Interactive satellite map with polygon drawing, NDVI analysis, and anomaly overlays.",
+    href: "/dashboard",
+  },
+  {
+    icon: (
+      <>
+        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+      </>
+    ),
+    title: "NDVI Analytics",
+    body: "Track vegetation health over time with pixel-accurate NDVI, NDWI, and SAR metrics.",
     href: null,
     comingSoon: true,
   },
@@ -49,8 +55,8 @@ const FEATURES = [
         <path d="M16 3.13a4 4 0 0 1 0 7.75" />
       </>
     ),
-    title: "Guilds",
-    body: "Form or join guilds, compete in events, and climb the leaderboard together.",
+    title: "Team Collaboration",
+    body: "Invite analysts, share region alerts, and coordinate on critical deforestation findings.",
     href: null,
     comingSoon: true,
   },
@@ -62,16 +68,17 @@ const FEATURES = [
         <polyline points="21 15 16 10 5 21" />
       </>
     ),
-    title: "Player Profiles",
-    body: "Customise your profile, show off your rarest cards, and track your stats.",
-    href: "/profile",
+    title: "Historical Evidence",
+    body: "Yearly Sentinel-2 true-color snapshots showing forest degradation over time.",
+    href: null,
+    comingSoon: true,
   },
   {
     icon: (
       <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
     ),
-    title: "Mini-games",
-    body: "Play browser-based mini-games for bonus rewards, linked to your WhatsApp progress.",
+    title: "SAR Radar",
+    body: "OPERA Sentinel-1 SAR backscatter analysis detects structural change invisible to optical sensors.",
     href: null,
     comingSoon: true,
   },
@@ -87,7 +94,7 @@ function FeatureGrid({ loggedIn }: { loggedIn: boolean }) {
               <span className="section-header-text">Features</span>
             </div>
             <h2 className="font-display text-center text-2xl font-bold uppercase tracking-[0.05em] text-[#f0e6c8] sm:text-3xl">
-              The World Awaits
+              What We Monitor
             </h2>
           </div>
         )}
@@ -218,7 +225,7 @@ export default function Home() {
                   <span className="text-[#c8a84b]">{user.displayName}</span>
                 </h1>
                 <p className="font-ui text-xs uppercase tracking-[0.12em] text-[rgba(200,168,75,0.40)]">
-                  Here&apos;s what&apos;s happening across Ayakashi.
+                  Here&apos;s what&apos;s happening across Satya.
                 </p>
                 <div className="mt-1 h-px w-24 bg-gradient-to-r from-[#c8a84b] to-transparent" />
               </div>
@@ -241,7 +248,7 @@ export default function Home() {
           <div className="flex w-full max-w-3xl flex-col items-center text-center gap-6">
             <Image
               src="/brand/logo.png?v=transparent-1"
-              alt="Ayakashi"
+              alt="Satya"
               width={160}
               height={160}
               className="logo-filter h-auto w-24 sm:w-32 lg:w-40"
@@ -251,16 +258,15 @@ export default function Home() {
 
             <div>
               <h1 className="font-display text-4xl font-bold uppercase tracking-[0.05em] text-[#f0e6c8] sm:text-5xl lg:text-7xl">
-                Ayakashi
+                Satya
               </h1>
               {/* gold underline accent */}
               <div className="mx-auto mt-3 h-px w-32 bg-gradient-to-r from-transparent via-[#c8a84b] to-transparent" />
             </div>
 
             <p className="font-ui max-w-xl text-sm leading-7 text-[#a89880] sm:text-base">
-              Experience the ultimate Web Companion for the Next-Gen WhatsApp
-              AI. Collect cards, trade in live auctions, and summon your
-              destiny.
+              The satellite analytics platform for environmental monitoring.
+              Live deforestation alerts, GIS dashboards, and team collaboration.
             </p>
 
             <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
@@ -302,12 +308,12 @@ export default function Home() {
             {homeStats ? (
               <>
                 {[
-                  { value: homeStats.totalPlayers, label: "Players" },
+                  { value: homeStats.totalPlayers, label: "Analysts" },
                   {
                     value: homeStats.totalCardsClaimed,
-                    label: "Cards Claimed",
+                    label: "Regions Monitored",
                   },
-                  { value: homeStats.totalCardsInCatalog, label: "In Catalog" },
+                  { value: homeStats.totalCardsInCatalog, label: "Alerts Logged" },
                 ].map(({ value, label }) => (
                   <div key={label}>
                     <h3 className="font-display text-2xl font-bold text-[#e6c96a] sm:text-3xl">
@@ -330,19 +336,19 @@ export default function Home() {
                   {
                     target: 10,
                     suffix: "K+",
-                    label: "Players",
+                    label: "Analysts",
                     duration: 1200,
                   },
                   {
                     target: 10,
                     suffix: "M+",
-                    label: "Cards Claimed",
+                    label: "Regions Monitored",
                     duration: 1400,
                   },
                   {
                     target: 500,
                     suffix: "+",
-                    label: "In Catalog",
+                    label: "Alerts Logged",
                     duration: 1000,
                   },
                 ].map(({ target, suffix, label, duration }) => (

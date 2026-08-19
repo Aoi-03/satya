@@ -182,7 +182,7 @@ export default function Register() {
 
           <Image
             src="/brand/logo.png?v=transparent-1"
-            alt="Ayakashi"
+            alt="Satya"
             width={80}
             height={80}
             className="logo-filter h-auto w-20"
@@ -217,7 +217,7 @@ export default function Register() {
           </a>
 
           <p className="text-xs text-[rgba(200,168,75,0.35)] uppercase tracking-[0.15em]">
-            ✦ &nbsp; Ayakashi &nbsp; ✦
+            ✦ &nbsp; Satya &nbsp; ✦
           </p>
         </div>
 
