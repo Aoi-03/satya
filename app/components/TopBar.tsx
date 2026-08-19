@@ -9,10 +9,7 @@ import {
   LogOut,
   Settings,
   HelpCircle,
-  ArrowUpCircle,
-  Trophy,
 } from "lucide-react";
-import { useCurrency } from "./CurrencyContext";
 import { AvatarWithFrame } from "./AvatarWithFrame";
 import { authLogout } from "../../lib/api";
 import type { MeResponse } from "../../lib/api";
@@ -26,22 +23,10 @@ const HIDDEN_ON = ["/profile", "/login", "/register"];
 // not a top-level rail item.
 const NAV_LINKS = [
   { href: "/dashboard", label: "Dashboard" },
-  { href: "/shop", label: "Shop" },
-  { href: "/marketplace", label: "Market" },
-  { href: "/cards", label: "Cards" },
-  { href: "/inventory", label: "Inventory" },
   { href: "/research-hub", label: "Research Hub" },
 ];
 
-function formatCoin(n: number | null | undefined): string {
-  if (n == null) return "—";
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
-  if (n >= 1_000) return `${(n / 1_000).toFixed(1)}K`;
-  return n.toLocaleString("en-US");
-}
-
 export function TopBar({ user }: { user: MeResponse | null }) {
-  const { ryo, kitsu } = useCurrency();
   const router = useRouter();
   const pathname = usePathname();
 
@@ -96,14 +81,14 @@ export function TopBar({ user }: { user: MeResponse | null }) {
         <Link href="/" className="flex items-center gap-2.5">
           <Image
             src="/brand/logo.png?v=transparent-1"
-            alt="Ayakashi"
+            alt="Satya"
             width={26}
             height={26}
             className="logo-filter h-auto w-[26px]"
             unoptimized
           />
           <span className="font-display font-bold uppercase tracking-[0.2em] text-[#c8a84b] text-sm">
-            Ayakashi
+            Satya
           </span>
         </Link>
 
@@ -138,40 +123,6 @@ export function TopBar({ user }: { user: MeResponse | null }) {
 
       {/* ── Right: Coins + Profile ── */}
       <div className="flex items-center gap-3">
-        {isAuthenticated && (
-          <div className="flex items-center gap-2">
-            {/* Ryo */}
-            <div className="flex items-center gap-1.5">
-              <Image
-                src="/currency/ryo.webp"
-                alt="Ryo"
-                width={20}
-                height={20}
-                className="h-5 w-5 object-contain"
-                unoptimized
-              />
-              <span className="topbar-coin-ryo text-xs font-bold tabular-nums">
-                {formatCoin(ryo)}
-              </span>
-            </div>
-            {/* Kitsu */}
-            <div className="flex items-center gap-1.5">
-              <Image
-                src="/currency/kitsu.webp"
-                alt="Kitsu"
-                width={24}
-                height={24}
-                className="h-6 w-6 object-contain"
-                unoptimized
-              />
-              <span className="topbar-coin-amount text-xs font-bold tabular-nums">
-                {formatCoin(kitsu)}
-              </span>
-            </div>
-            <div className="topbar-divider h-5 w-px" aria-hidden="true" />
-          </div>
-        )}
-
         {isAuthenticated && (
           <div className="relative" ref={dropdownRef}>
             <button
@@ -212,22 +163,6 @@ export function TopBar({ user }: { user: MeResponse | null }) {
                   >
                     <CircleUserRound className="h-4 w-4 shrink-0" />
                     Profile
-                  </Link>
-                  <Link
-                    href="/upgrade"
-                    onClick={() => setProfileOpen(false)}
-                    className="topbar-dropdown-item flex items-center gap-2.5 px-4 py-2.5 text-sm transition-colors"
-                  >
-                    <ArrowUpCircle className="h-4 w-4 shrink-0" />
-                    Upgrade
-                  </Link>
-                  <Link
-                    href="/leaderboard"
-                    onClick={() => setProfileOpen(false)}
-                    className="topbar-dropdown-item flex items-center gap-2.5 px-4 py-2.5 text-sm transition-colors"
-                  >
-                    <Trophy className="h-4 w-4 shrink-0" />
-                    Leaderboard
                   </Link>
                   <Link
                     href="/settings"

@@ -4,10 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
-  ShoppingBag,
-  Store,
   Layers,
-  Backpack,
   CircleUserRound,
   MoreHorizontal,
 } from "lucide-react";
@@ -31,12 +28,9 @@ import { useState } from "react";
 // secondary split Ranks already followed; Craft just hadn't been sorted
 // into it yet.
 const PRIMARY_NAV = [
-  { href: "/dashboard", label: "Dashboard", Icon: LayoutDashboard },
-  { href: "/shop", label: "Shop", Icon: ShoppingBag },
-  { href: "/marketplace", label: "Market", Icon: Store },
-  { href: "/cards", label: "Cards", Icon: Layers },
-  { href: "/inventory", label: "Items", Icon: Backpack },
-  { href: "/profile", label: "Profile", Icon: CircleUserRound },
+  { href: "/dashboard",    label: "Dashboard",     Icon: LayoutDashboard },
+  { href: "/research-hub", label: "Research Hub",  Icon: Layers },
+  { href: "/profile",      label: "Profile",       Icon: CircleUserRound },
 ];
 
 // Secondary nav — shown in overflow drawer
